@@ -56,12 +56,22 @@ body.beta .display{font-weight:580;letter-spacing:-.04em;line-height:1.14}
 #start h1:lang(en){font-size:min(12vw,6.6svh)}
 #story h2:lang(zh-CN),#story h2:lang(en){font-size:min(8vw,4.3svh)}
 }
-</style></head>
+
+#start header .languages,.beta .languages{display:flex;align-items:center;gap:16px;position:static;background:none}
+.languages button{font:600 14px Manrope,NotoSC,sans-serif;color:white;text-shadow:0 1px 5px #001754;border:none;background:none;cursor:pointer;padding:10px 0;opacity:.8}
+.languages button[aria-pressed=true],.languages button:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+html[lang=de] #start h1{font-size:min(5.9vw,10vh);font-weight:550;line-height:1.02;letter-spacing:-.05em}
+html[lang=de] #story h2{font-size:min(3.35vw,6vh);font-weight:550;letter-spacing:-.045em;line-height:1.08;hyphens:auto}
+html[lang=de] #end h2{font-size:5vw}
+html[lang=de] .heroText p{max-width:35vw}
+@media(max-width:760px){#start header .languages,.beta .languages{gap:10px}.languages button{font-size:12px}html[lang=de] #start h1{font-size:min(10vw,6svh)}html[lang=de] #story h2,html[lang=de] #end h2{font-size:7vw}html[lang=de] .heroText p{max-width:87vw}html[lang=de] .stages button{font-size:10px;overflow-wrap:anywhere}}
+@media(max-width:380px){#start header{gap:6px}#start header .word{font-size:14px;gap:4px}#start header .languages{gap:7px}}
+body.beta #langToggle{display:none}body.beta .languages{display:flex!important;position:static}</style></head>
 <body class="beta">
   <header class="nav">
     <a class="nav-logo" href="index.html" aria-label="LAMAR 3D"><img src="logo.png" alt="" />LAMAR 3D</a>
     <div class="nav-right">
-      <button id="langToggle" type="button">中文</button>
+      <nav class="languages" aria-label="Language"><button type="button" data-locale="zh" lang="zh">中文</button><button type="button" data-locale="en" lang="en">EN</button><button type="button" data-locale="de" lang="de">DE</button></nav><button id="langToggle" type="button">中文</button>
     </div>
   <a class="official" href="https://beta.lamar3d.com/apply/">正式申请 / Live application ↗</a></header>
 
@@ -191,7 +201,7 @@ body.beta .display{font-weight:580;letter-spacing:-.04em;line-height:1.14}
   } catch {
     p = (navigator.language || `en`).toLowerCase().startsWith(`zh`) ? `zh` : `en`;
   }
-  var m = d.get(`lang`);
+  var german=d.get("lang")==="de"; var m = german?"en":d.get(`lang`);
   if (m === `zh` || m === `en`) {
     p = m;
     try {
@@ -283,8 +293,15 @@ Other formats (OBJ / FBX / CATPart / SLDPRT \u2026): please export to STEP or ST
       <p class="body">${y(t2.formError || v().badLink)}</p>
       <p style="margin-top:40px"><a class="btn" href="/">${y(v().back)}</a></p></div>`);
     u.innerHTML = i2, document.title = `LAMAR 3D \u2014 ` + v().title, document.documentElement.lang = p === `zh` ? `zh-CN` : `en`;
-    let a2 = document.getElementById(`langToggle`);
-    a2 && (a2.textContent = p === `zh` ? `EN` : `\u4E2D\u6587`);
+    const strings={"Get early access to the Lamar 3D closed beta": "Frühzugang zur geschlossenen Beta von Lamar 3D", "We're opening Lamar 3D to a small group of design professionals across industries. Tell us about your work — it takes about 2 minutes.": "Wir laden Fachleute aus verschiedenen Designbranchen zur Beta von Lamar 3D ein. Erzählen Sie uns von Ihrer Arbeit. Das dauert etwa zwei Minuten.", "Round 1 sign-up closes:": "Anmeldeschluss der ersten Runde:", "Dec 19": "19. Dezember", "Spot notifications: sent out by": "Benachrichtigung bis zum", "Dec 22": "22. Dezember", "Round 1 beta: opens": "Die erste Runde beginnt am", "Dec 24": "24. Dezember", "and runs for": "und dauert", "one week": "eine Woche", "01 About you": "01 Ihre Angaben", "02 Review and invitation": "02 Prüfung und Einladung", "Full name": "Vollständiger Name", "*": "*", "Email": "E-Mail", "If approved, we'll send your beta invitation here": "Bei einer Zusage erhalten Sie Ihre Einladung an diese Adresse.", "WeChat ID (optional)": "WeChat-ID (optional)", "Helps us reach you faster": "So erreichen wir Sie schneller.", "Company / studio / school": "Unternehmen / Studio / Hochschule", "Freelancers: write \"Freelance\"": "Bei freiberuflicher Tätigkeit bitte „Freiberuflich“ eintragen.", "Your role": "Ihre Tätigkeit", "Industrial / product designer": "Industrie- oder Produktdesign", "Surface modeler (Class-A)": "Flächenmodellierung (Class-A)", "CAD / mechanical engineer": "CAD oder Maschinenbau", "Design director / lead": "Designleitung", "R&D / ML engineer": "Forschung und Entwicklung / maschinelles Lernen", "Student / researcher": "Studium oder Forschung", "Other": "Sonstiges", "Industry": "Branche", "Automotive OEM": "Automobilhersteller", "Automotive supplier": "Automobilzulieferer", "Consumer electronics": "Unterhaltungselektronik", "Furniture / home": "Möbel und Wohnen", "Aerospace": "Luft- und Raumfahrt", "Industrial equipment / robotics": "Industrieanlagen und Robotik", "Design consultancy": "Designberatung", "Other (please specify)": "Sonstiges (bitte angeben)", "Region": "Region", "Mainland China": "Chinesisches Festland", "HK / Macau / Taiwan": "Hongkong / Macau / Taiwan", "Rest of Asia": "Übriges Asien", "Europe": "Europa", "North America": "Nordamerika", "Design / CAD tools you use (multi-select)": "Verwendete Design- und CAD-Programme (Mehrfachauswahl)", "Alias": "Alias", "ICEM Surf": "ICEM Surf", "CATIA": "CATIA", "Rhino": "Rhino", "NX": "NX", "SolidWorks": "SolidWorks", "Blender": "Blender", "3ds Max / Maya": "3ds Max / Maya", "Fusion": "Fusion", "What would you most like to solve? (up to 3)": "Was möchten Sie erreichen? (bis zu 3 Antworten)", "AI-generated mesh → CAD surfaces": "KI-Netze in CAD-Flächen umwandeln", "Scan data → CAD (reverse engineering)": "Scandaten in CAD übertragen (Reverse Engineering)", "Fast cleanup of concept models": "Konzeptmodelle schneller bereinigen", "Class-A (G2) continuity": "Class-A-Flächen mit G2-Stetigkeit erstellen", "Shorten development cycle": "Entwicklungszeit verkürzen", "Team size": "Teamgröße", "Just me": "Ich arbeite allein", "2–10": "2–10", "11–50": "11–50", "50+": "50+", "When would you start trying it (optional)": "Wann möchten Sie starten? (optional)", "Right away": "Sofort", "Within 3 months": "Innerhalb von 3 Monaten", "Just exploring": "Ich informiere mich nur", "Would you join a 30-minute feedback interview?": "Wären Sie zu einem 30-minütigen Gespräch bereit?", "Feedback is the heart of this beta": "Ihr Feedback ist zentral für diese Beta.", "Yes": "Ja", "Not right now": "Derzeit nicht", "How did you hear about Lamar (optional)": "Wie haben Sie von Lamar erfahren? (optional)", "Xiaohongshu": "Xiaohongshu", "WeChat": "WeChat", "LinkedIn": "LinkedIn", "Referral": "Empfehlung", "Industry event": "Branchenveranstaltung", "Describe your use case in a sentence (optional)": "Beschreiben Sie Ihren Anwendungsfall in einem Satz (optional)", "0": "0", "/200": "/200", "Representative model pair (required)": "Beispielmodell in zwei Formaten (erforderlich)", "Upload two files for the same part: an STL mesh and its corresponding original STP CAD model. We use the pair to understand your workflow and compare surfaces reconstructed from the STL against the STP reference. Choose an anonymized model or sample you are authorized to share.": "Laden Sie für dasselbe Bauteil ein STL-Netz und das zugehörige CAD-Original im STP-Format hoch. Damit können wir Ihre Arbeitsweise nachvollziehen und die rekonstruierten Flächen mit dem Original vergleichen. Wählen Sie ein anonymisiertes oder zur Weitergabe freigegebenes Modell.", "Both files are required. Each can be up to 25 MB. The STP file may also use the .step extension.": "Beide Dateien sind erforderlich. Jede Datei darf bis zu 25 MB groß sein. Auch die Endung .step ist zulässig.", "Choose STL": "STL auswählen", "Choose STP": "STP auswählen", "我确认已年满18周岁": "Ich bin mindestens 18 Jahre alt.", "我已阅读并同意": "Ich habe folgende Richtlinie gelesen und akzeptiere sie: ", "《LAMAR用户个人信息保护政策》": "Datenschutzrichtlinie von LAMAR", "我愿意接收LAMAR产品更新、测试机会及相关资讯": "Ich möchte Produktneuigkeiten und Einladungen zu Tests von LAMAR erhalten.", "Submit application": "Bewerbung absenden", "Please specify": "Bitte angeben", "e.g. Turn an AI-generated front-end concept into a Class-A surface": "Zum Beispiel ein KI-Modell einer Fahrzeugfront in Class-A-Flächen umwandeln", "Remove": "Entfernen"}
+ if(german){
+ document.documentElement.lang='de';document.title='LAMAR 3D – Beta-Anmeldung'
+ const walker=document.createTreeWalker(u,4)
+ while(walker.nextNode()){let node=walker.currentNode,key=node.data.trim();if(Object.hasOwn(strings,key)&&!node.parentElement.closest('.hint[aria-live]'))node.data=node.data.replace(key,strings[key])}
+ u.querySelectorAll('[placeholder]').forEach(el=>el.placeholder=strings[el.placeholder]||el.placeholder)
+ }
+ document.querySelectorAll('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.locale===(german?'de':p)))
+ document.querySelector('.nav-logo').href='index.html?lang='+(german?'de':p)
   }
   var D = () => [...n, ...r];
   var O = (e2) => D().find((t2) => t2.id === e2);
@@ -509,7 +526,7 @@ Other formats (OBJ / FBX / CATPart / SLDPRT \u2026): please export to STEP or ST
   }), window.addEventListener(`drop`, (e2) => {
     e2.target.closest(`#drop`) || e2.preventDefault();
   }), document.getElementById(`langToggle`)?.addEventListener(`click`, () => {
-    p = p === `en` ? `zh` : `en`;
+    german=window.nextLocale==="de";p=window.nextLocale==="zh"?"zh":"en";
     try {
       localStorage.setItem(l, p);
     } catch {
@@ -520,9 +537,9 @@ Other formats (OBJ / FBX / CATPart / SLDPRT \u2026): please export to STEP or ST
 </script><script>
 if(true){
 const notice=document.querySelector('.official')
-function preview(){notice.textContent=document.documentElement.lang.startsWith('zh')?'设计预览 · 前往正式申请 ↗':'Preview · Apply on live site ↗'}
+function preview(){notice.textContent=document.documentElement.lang==="de"?"Vorschau · Zur Anmeldung (EN) ↗":document.documentElement.lang.startsWith('zh')?'设计预览 · 前往正式申请 ↗':'Preview · Apply on live site ↗'}
 preview();document.querySelector('#langToggle').addEventListener('click',preview)
 document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();notice.focus();notice.style.background='#0047ff';alert(notice.textContent)},true)
 }
-</script><script>function noticeLang(){const a=document.querySelector('.official');a.href='https://beta.lamar3d.com/apply/?lang='+(document.documentElement.lang.startsWith('zh')?'zh':'en');document.querySelectorAll('form').forEach(f=>f.autocomplete='off')}noticeLang();document.querySelector('#langToggle').addEventListener('click',noticeLang)</script></body>
+</script><script>function noticeLang(){const a=document.querySelector('.official');a.href='https://beta.lamar3d.com/apply/?lang='+(document.documentElement.lang.startsWith('zh')?'zh':'en');document.querySelectorAll('form').forEach(f=>f.autocomplete='off')}noticeLang();document.querySelector('#langToggle').addEventListener('click',noticeLang)</script><script>document.querySelectorAll('[data-locale]').forEach(b=>b.onclick=()=>{window.nextLocale=b.dataset.locale;document.getElementById('langToggle').click()})</script></body>
 </html>
